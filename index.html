@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Program Penjualan Semen</title>
+</head>
+<body>
+    <h2>Latihan 2: Transaksi Toko Semen</h2>
+    <label>Merk Semen:</label> <input type="text" id="merk"><br><br>
+    <label>Harga per Sak (Rp):</label> <input type="number" id="harga"><br><br>
+    <label>Jumlah Pembelian (Sak):</label> <input type="number" id="jumlah"><br><br>
+    <button onclick="hitungTotal()">Proses Pembayaran</button>
+
+    <div id="output" style="margin-top: 20px; border: 1px solid #ccc; padding: 10px; width: 300px;">
+        </div>
+
+    <script>
+        function hitungTotal() {
+            let merk = document.getElementById('merk').value;
+            let harga = parseFloat(document.getElementById('harga').value);
+            let jumlah = parseInt(document.getElementById('jumlah').value);
+            
+            let totalHarga = harga * jumlah;
+            let biayaKirim = 0;
+            let diskon = 0;
+            let totalBayar = 0;
+
+            if (jumlah < 10) {
+                biayaKirim = 5000;
+                totalBayar = totalHarga + biayaKirim;
+            } else {
+                diskon = 0.05 * totalHarga; // Diskon 5%
+                totalBayar = totalHarga - diskon;
+            }
+
+            document.getElementById('output').innerHTML = `
+                <strong>RINGKASAN PEMBAYARAN</strong><br>
+                Merk Semen: ${merk}<br>
+                Jumlah Pembelian: ${jumlah} Sak<br>
+                -------------------------<br>
+                Total Harga: Rp ${totalHarga.toLocaleString()}<br>
+                Biaya Kirim: Rp ${biayaKirim.toLocaleString()}<br>
+                Diskon: Rp ${diskon.toLocaleString()}<br>
+                <strong>Total Bayar: Rp ${totalBayar.toLocaleString()}</strong>
+            `;
+        }
+    </script>
+</body>
+</html>
